@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan Earn Hub - Real Online Earning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0a0a0a;
+            --secondary: #151515;
+            --accent: #00d4ff;
+            --accent-2: #ff006e;
+            --gold: #ffd700;
+            --green: #00ff88;
+            --orange: #ff6b35;
+            --text: #ffffff;
+            --text-dim: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .urdu-text {
+            font-family: 'Noto Nastaliq Urdu', serif;
+            line-height: 2;
+        }
+
+        /* Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 53, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(0, 255, 136, 0.05) 0%, transparent 50%);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 2rem;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--orange);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 2rem 2rem;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--green);
+            border-radius: 50px;
+            color: var(--green);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .urdu-tagline {
+            font-size: 1.5rem;
+            color: var(--orange);
+            margin-bottom: 1rem;
+            font-family: 'Noto Nastaliq Urdu', serif;
+        }
+
+        .hero p {
+            color: var(--text-dim);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--secondary);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--orange);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--orange);
+        }
+
+        .stat-label {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Earning Methods */
+        .methods-section {
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+        }
+
+        .methods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .method-card {
+            background: var(--secondary);
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .method-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--orange), var(--gold));
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .method-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .method-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--orange);
+        }
+
+        .method-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .method-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--orange);
+        }
+
+        .method-desc {
+            color: var(--text-dim);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .method-earning {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid var(--green);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: inline-block;
+            font-size: 0.9rem;
+            color: var(--green);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .method-time {
+            font-size: 0.85rem;
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--orange), var(--gold));
+            color: var(--primary);
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Calculator */
+        .calculator-section {
+            background: var(--secondary);
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .calc-title {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .calc-item {
+            background: var(--primary);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .calc-label {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .calc-input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            background: var(--secondary);
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        .calc-input:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+
+        .calc-result {
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1), rgba(255, 107, 53, 0.1));
+            border: 2px solid var(--green);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .calc-result-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--green);
+        }
+
+        .calc-result-label {
+            color: var(--text-dim);
+        }
+
+        /* Steps Section */
+        .steps-section {
+            margin-bottom: 3rem;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .step-card {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1), rgba(255, 215, 0, 0.05));
+            border: 1px solid rgba(255, 107, 53, 0.3);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--orange);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .step-title {
+            font-size: 1.2rem;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .step-desc {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: rgba(255, 0, 110, 0.1);
+            border: 2px solid var(--accent-2);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .warning-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .warning-title {
+            color: var(--accent-2);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .warning-text {
+            color: var(--text-dim);
+        }
+
+        .scam-list {
+            text-align: left;
+            max-width: 600px;
+            margin: 1.5rem auto;
+        }
+
+        .scam-item {
+            background: rgba(255, 0, 110, 0.05);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Resources */
+        .resources-section {
+            background: var(--secondary);
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .resource-card {
+            background: var(--primary);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s;
+        }
+
+        .resource-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .resource-icon {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .resource-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        .resource-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            padding: 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-text {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .container { padding: 5rem 1rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">
+                <div class="logo-icon">PK</div>
+                Pakistan Earn Hub
+            </div>
+            <ul class="nav-links">
+                <li><a href="#methods">Methods</a></li>
+                <li><a href="#calculator">Calculator</a></li>
+                <li><a href="#steps">Start</a></li>
+                <li><a href="#warning">Scam Alert</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="badge">✅ 100% Real & Tested Methods</div>
+            <h1>Real Ways to <span>Earn Online</span></h1>
+            <p class="urdu-tagline">حقیقی آن لائن کمائی کے طریقے</p>
+            <p>No fake promises. No "get rich quick" scams. Only legitimate methods that actually work in Pakistan.</p>
+        </section>
+
+        <!-- Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">💼</div>
+                <div class="stat-value">5</div>
+                <div class="stat-label">Proven Methods</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-value">$500+</div>
+                <div class="stat-label">Monthly Potential</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⏱️</div>
+                <div class="stat-value">2-4h</div>
+                <div class="stat-label">Daily Time Needed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🇵🇰</div>
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Pakistan Friendly</div>
+            </div>
+        </div>
+
+        <!-- Earning Methods -->
+        <section class="methods-section" id="methods">
+            <h2 class="section-title">Real Earning Methods</h2>
+            <p class="section-subtitle">Choose what suits your skills and time</p>
+
+            <div class="methods-grid">
+                <!-- Freelancing -->
+                <div class="method-card">
+                    <div class="method-icon">💻</div>
+                    <h3 class="method-title">Freelancing</h3>
+                    <p class="method-desc">Video editing, graphic design, writing, programming. Sell your skills on global platforms.</p>
+                    <div class="method-earning">💰 $100 - $1000/month</div>
+                    <p class="method-time">⏱️ 2-4 hours daily | Skill needed</p>
+                    <a href="https://www.fiverr.com" target="_blank" class="btn btn-primary">Start on Fiverr</a>
+                </div>
+
+                <!-- YouTube -->
+                <div class="method-card">
+                    <div class="method-icon">🎥</div>
+                    <h3 class="method-title">YouTube</h3>
+                    <p class="method-desc">Create content in Urdu/Hindi. Tech reviews, vlogs, education, cooking - anything!</p>
+                    <div class="method-earning">💰 $50 - $500/month</div>
+                    <p class="method-time">⏱️ 4-6 hours daily | 6 months to monetize</p>
+                    <a href="https://www.youtube.com/creators" target="_blank" class="btn btn-primary">Start YouTube</a>
+                </div>
+
+                <!-- Micro Tasks -->
+                <div class="method-card">
+                    <div class="method-icon">📝</div>
+                    <h3 class="method-title">Micro Tasks</h3>
+                    <p class="method-desc">Data entry, image tagging, transcription, surveys. No skills required.</p>
+                    <div class="method-earning">💰 $50 - $200/month</div>
+                    <p class="method-time">⏱️ 1-3 hours daily | No experience</p>
+                    <a href="https://www.clickworker.com" target="_blank" class="btn btn-primary">Join Clickworker</a>
+                </div>
+
+                <!-- Affiliate -->
+                <div class="method-card">
+                    <div class="method-icon">🔗</div>
+                    <h3 class="method-title">Affiliate Marketing</h3>
+                    <p class="method-desc">Promote Daraz, Amazon products. Earn commission on every sale.</p>
+                    <div class="method-earning">💰 $100 - $1000/month</div>
+                    <p class="method-time">⏱️ 2-3 hours daily | Social media needed</p>
+                    <a href="https://affiliate-program.amazon.com" target="_blank" class="btn btn-primary">Amazon Affiliate</a>
+                </div>
+
+                <!-- Teaching -->
+                <div class="method-card">
+                    <div class="method-icon">📚</div>
+                    <h3 class="method-title">Online Teaching</h3>
+                    <p class="method-desc">Teach English, Urdu, Math, Quran online. One-on-one video classes.</p>
+                    <div class="method-earning">💰 $200 - $800/month</div>
+                    <p class="method-time">⏱️ 3-5 hours daily | Good communication</p>
+                    <a href="https://preply.com" target="_blank" class="btn btn-primary">Join Preply</a>
+                </div>
+
+                <!-- Content Writing -->
+                <div class="method-card">
+                    <div class="method-icon">✍️</div>
+                    <h3 class="method-title">Content Writing</h3>
+                    <p class="method-desc">Write blogs, articles, product descriptions. Urdu + English both work.</p>
+                    <div class="method-earning">💰 $100 - $600/month</div>
+                    <p class="method-time">⏱️ 3-4 hours daily | Writing skills</p>
+                    <a href="https://www.upwork.com" target="_blank" class="btn btn-primary">Start on Upwork</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator -->
+        <section class="calculator-section" id="calculator">
+            <h2 class="calc-title">💰 Earning Calculator</h2>
+            <div class="calc-grid">
+                <div class="calc-item">
+                    <div class="calc-label">Hours per day</div>
+                    <input type="number" class="calc-input" id="hoursInput" placeholder="2" value="2" min="1" max="12" onchange="calculateEarning()">
+                </div>
+                <div class="calc-item">
+                    <div class="calc-label">Method</div>
+                    <select class="calc-input" id="methodInput" onchange="calculateEarning()">
+                        <option value="5">Freelancing ($5/hr)</option>
+                        <option value="3">YouTube ($3/hr avg)</option>
+                        <option value="2">Micro Tasks ($2/hr)</option>
+                        <option value="4">Affiliate ($4/hr)</option>
+                        <option value="6">Teaching ($6/hr)</option>
+                        <option value="3.5">Writing ($3.5/hr)</option>
+                    </select>
+                </div>
+                <div class="calc-item">
+                    <div class="calc-label">Days per week</div>
+                    <input type="number" class="calc-input" id="daysInput" placeholder="5" value="5" min="1" max="7" onchange="calculateEarning()">
+                </div>
+            </div>
+            <div class="calc-result">
+                <div class="calc-result-value" id="monthlyEarning">$200</div>
+                <div class="calc-result-label">Estimated Monthly Earning (USD)</div>
+            </div>
+        </section>
+
+        <!-- Steps -->
+        <section class="steps-section" id="steps">
+            <h2 class="section-title">How to Start</h2>
+            <p class="section-subtitle">Follow these steps in order</p>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Choose Your Method</h3>
+                    <p class="step-desc">Pick one method that matches your skills. Don't try everything at once.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Learn the Skill</h3>
+                    <p class="step-desc">Watch free YouTube tutorials. Practice for 1-2 weeks.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Create Portfolio</h3>
+                    <p class="step-desc">Do 2-3 free/sample projects. Take screenshots as proof.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Apply/Register</h3>
+                    <p class="step-desc">Create profile on Fiverr/Upwork/YouTube. Complete 100% profile.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">5</div>
+                    <h3 class="step-title">First Client/Video</h3>
+                    <p class="step-desc">Start small. First $5 project or first video. Build from there.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-number">6</div>
+                    <h3 class="step-title">Scale Up</h3>
+                    <p class="step-desc">Increase prices, improve quality, get reviews. Earnings will grow.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Warning -->
+        <section class="warning-box" id="warning">
+            <div class="warning-icon">🚨</div>
+            <h2 class="warning-title">SCAM ALERT!</h2>
+            <p class="warning-text">Avoid these 100% guaranteed scams:</p>
+            
+            <div class="scam-list">
+                <div class="scam-item">❌ "Watch videos earn $1 each" - Impossible rates</div>
+                <div class="scam-item">❌ "Pay registration fee first" - Real jobs don't charge</div>
+                <div class="scam-item">❌ "Click ads earn money" - Usually fake</div>
+                <div class="scam-item">❌ "Send money get double back" - Classic Ponzi</div>
+                <div class="scam-item">❌ "Guaranteed daily earnings" - No such thing</div>
+                <div class="scam-item">❌ "WhatsApp earning groups" - Mostly fraud</div>
+            </div>
+
+            <p style="margin-top: 1.5rem; color: var(--gold); font-weight: 600;">
+                ✅ Golden Rule: If it sounds too good to be true, it IS a scam!
+            </p>
+        </section>
+
+        <!-- Resources -->
+        <section class="resources-section">
+            <h2 class="section-title">Free Learning Resources</h2>
+            <p class="section-subtitle">Start learning today - all free!</p>
+
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <div class="resource-icon">🎥</div>
+                    <h3 class="resource-title">Video Editing</h3>
+                    <a href="https://www.youtube.com/results?search_query=capcut+tutorial+urdu" class="resource-link" target="_blank">CapCut Tutorial (Urdu) →</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">🎨</div>
+                    <h3 class="resource-title">Graphic Design</h3>
+                    <a href="https://www.youtube.com/results?search_query=canva+tutorial+urdu" class="resource-link" target="_blank">Canva Tutorial (Urdu) →</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">💻</div>
+                    <h3 class="resource-title">Programming</h3>
+                    <a href="https://www.youtube.com/c/CodeWithHarry" class="resource-link" target="_blank">CodeWithHarry (Hindi/Urdu) →</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">✍️</div>
+                    <h3 class="resource-title">Content Writing</h3>
+                    <a href="https://www.youtube.com/results?search_query=seo+content+writing+tutorial" class="resource-link" target="_blank">SEO Writing Guide →</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">📱</div>
+                    <h3 class="resource-title">YouTube Growth</h3>
+                    <a href="https://www.youtube.com/creators" class="resource-link" target="_blank">YouTube Creator Academy →</a>
+                </div>
+                <div class="resource-card">
+                    <div class="resource-icon">🗣️</div>
+                    <h3 class="resource-title">English Speaking</h3>
+                    <a href="https://www.youtube.com/results?search_query=english+speaking+course+urdu" class="resource-link" target="_blank">English Course (Urdu) →</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-text">
+            <strong>Pakistan Earn Hub</strong> - Realistic Online Earning Guide<br>
+            No get-rich-quick schemes. Only legitimate methods.<br>
+            <span style="color: var(--orange);">🇵🇰 Made for Pakistan</span>
+        </p>
+    </footer>
+
+    <script>
+        // Earning Calculator
+        function calculateEarning() {
+            const hours = parseInt(document.getElementById('hoursInput').value) || 2;
+            const rate = parseFloat(document.getElementById('methodInput').value) || 5;
+            const days = parseInt(document.getElementById('daysInput').value) || 5;
+            
+            const weekly = hours * rate * days;
+            const monthly = weekly * 4;
+            
+            document.getElementById('monthlyEarning').textContent = '$' + monthly;
+        }
+
+        // Initialize calculator
+        calculateEarning();
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
